@@ -56,3 +56,7 @@ GitHub 로그인 상태 (VS Code 계정 메뉴):
 열린 폴더 `dev-workstation`과 브랜치 `main`:
 
 ![VS Code 저장소 연동](images/vscode-git-main.png)
+
+## 5. 인증 방식
+
+원격 주소는 HTTPS(`https://github.com/9um9n99/dev-workstation.git`)이고, 인증 정보는 macOS 키체인(`credential.helper=osxkeychain`)이 관리한다. 토큰이나 비밀번호는 문서에 기록하지 않았다.
