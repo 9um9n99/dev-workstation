@@ -88,3 +88,56 @@ Codyssey 올인원 입학 연수 미션: 내 컴퓨터에 개발자용 '작업�
 볼륨은 Docker가 관리하는 저장 공간을 컨테이너에 연결하는 방식이다. 컨테이너를 삭제해도 볼륨의 데이터는 남아 있어서, 새 컨테이너에 같은 볼륨을 연결하면 데이터를 그대로 쓸 수 있다. 데이터를 보존할 때 쓴다.
 
 정리하면 바인드 마운트는 변경 반영, 볼륨은 데이터 영속성을 위한 방식이다.
+
+## 7. 재현 방법
+
+평가자가 같은 절차로 결과를 확인할 수 있도록 정리한 실행 순서이다.
+
+**사전 준비**: Git과 Docker(Docker Desktop 또는 OrbStack)가 설치되어 있고, Docker가 실행 중이어야 한다.
+
+### 7-1. 웹 서버 이미지 빌드와 포트 매핑 접속
+
+```bash
+git clone https://github.com/9um9n99/dev-workstation.git
+cd dev-workstation
+docker build -t dev-workstation-web:1.0 .
+docker run -d -p 8080:80 --name dev-web dev-workstation-web:1.0
+curl http://localhost:8080
+```
+
+`curl` 결과에 `Hello from my Docker container!`가 포함된 HTML이 출력되면 성공이다. 브라우저에서 `http://localhost:8080`으로 접속해도 같은 화면이 나온다.
+
+### 7-2. 바인드 마운트 (변경 반영)
+
+```bash
+docker run -d -p 8081:80 --name dev-web-bind -v "$(pwd)/app":/usr/share/nginx/html nginx:alpine
+curl http://localhost:8081
+```
+
+`app/index.html`의 제목 글자를 수정하고 저장한 뒤 `curl http://localhost:8081`을 다시 실행하면, 이미지 재빌드나 컨테이너 재시작 없이 수정한 내용이 출력된다.
+
+### 7-3. 볼륨 (데이터 영속성)
+
+```bash
+docker volume create dev-data
+docker run -d --name vol-test -v dev-data:/data ubuntu sleep infinity
+docker exec vol-test bash -c "echo persistent data > /data/hello.txt"
+docker rm -f vol-test
+docker run -d --name vol-test2 -v dev-data:/data ubuntu sleep infinity
+docker exec vol-test2 cat /data/hello.txt
+```
+
+컨테이너 `vol-test`를 삭제한 뒤에도 새 컨테이너 `vol-test2`에서 `persistent data`가 출력되면 데이터가 유지된 것이다.
+
+### 7-4. 정리
+
+```bash
+docker rm -f dev-web dev-web-bind vol-test2
+docker volume rm dev-data
+```
+
+### 7-5. 주의사항 (환경에 따라 다른 부분)
+
+- 8080 또는 8081 포트를 이미 다른 프로그램이 쓰고 있으면 `-p`의 앞 번호(호스트 포트)를 다른 번호로 바꾼다. 예: `-p 18080:80`
+- 터미널에서 `docker` 명령을 찾지 못하면 Docker Desktop의 실행 파일 경로가 PATH에 없는 경우이다. [5-1 트러블슈팅](#5-1-docker-명령을-찾을-수-없음)을 참고한다.
+- 이 저장소의 로그는 macOS(Apple Silicon, zsh) 기준이다. 다른 OS에서는 경로와 쉘 설정이 다를 수 있다.
