@@ -31,3 +31,28 @@ $ git remote -v
 origin	https://github.com/9um9n99/dev-workstation.git (fetch)
 origin	https://github.com/9um9n99/dev-workstation.git (push)
 ```
+
+## 3. GitHub로 올리기 (push)
+
+```bash
+$ git push -u origin main
+Enumerating objects: 20, done.
+Counting objects: 100% (20/20), done.
+Delta compression using up to 12 threads
+Compressing objects: 100% (16/16), done.
+Writing objects: 100% (20/20), 322.47 KiB | 35.83 MiB/s, done.
+Total 20 (delta 0), reused 0 (delta 0), pack-reused 0
+To https://github.com/9um9n99/dev-workstation.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+```
+
+## 4. VS Code GitHub 로그인 및 저장소 연동
+
+GitHub 로그인 상태 (VS Code 계정 메뉴):
+
+![VS Code 계정 메뉴](images/vscode-github-account.png)
+
+열린 폴더 `dev-workstation`과 브랜치 `main`:
+
+![VS Code 저장소 연동](images/vscode-git-main.png)

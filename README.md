@@ -26,7 +26,7 @@ Codyssey 올인원 입학 연수 미션: 내 컴퓨터에 개발자용 '작업�
 - [x] 바인드 마운트 (변경 반영)
 - [x] 볼륨 (컨테이너 삭제 전/후 데이터 유지)
 - [x] Git 설정 (`git config --list`)
-- [ ] GitHub 연동 (VS Code 로그인/저장소 연동 증거)
+- [x] GitHub 연동 (VS Code 로그인/저장소 연동 증거)
 
 ## 4. 검증 방법과 증거
 
@@ -38,7 +38,7 @@ Codyssey 올인원 입학 연수 미션: 내 컴퓨터에 개발자용 '작업�
 | Docker 운영 | `docker images/ps/ps -a/logs/stats`, `exec`, `attach` | [docs/04-docker-ops-log.md](docs/04-docker-ops-log.md) |
 | Dockerfile / 포트 | `docker build`, `docker run -p 8080:80`, `curl`, 브라우저 | [docs/05-dockerfile-port-log.md](docs/05-dockerfile-port-log.md), [브라우저 화면](docs/images/port-mapping-browser.png) |
 | 바인드 마운트 / 볼륨 | `-v` 바인드, `docker volume create/ls/inspect` | [docs/06-mount-volume-log.md](docs/06-mount-volume-log.md) |
-| Git / GitHub | `git config --list`, `git remote -v` | [docs/08-git-github-log.md](docs/08-git-github-log.md) |
+| Git / GitHub | `git config --list`, `git remote -v` | [docs/08-git-github-log.md](docs/08-git-github-log.md), [VS Code 로그인](docs/images/vscode-github-account.png), [VS Code 저장소 연동](docs/images/vscode-git-main.png) |
 
 ## 5. 트러블슈팅
 
